@@ -594,6 +594,176 @@ paths:
               schema:
                 $ref: '#/components/schemas/DetailFavoriteAssetResponse'
           description: ''
+  /api/v3/accounts/{account_id}/github-applications/:
+    get:
+      operationId: List Github Applications
+      description: List all Github Applications.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: app_id
+        schema:
+          type: integer
+          format: int64
+        description: Filter by the GitHub App's ID
+      - in: query
+        name: github_base_url
+        schema:
+          type: string
+        description: Filter by the GitHub base URL
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      - in: query
+        name: install_url
+        schema:
+          type: string
+        description: Filter by the GitHub App install URL
+      tags:
+      - Github Applications
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListGithubApplicationResponse'
+          description: ''
+    post:
+      operationId: Create Github Application
+      description: Create a new Github Application.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Github Applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostGithubApplicationRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PostGithubApplicationRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PostGithubApplicationRequestRequest'
+        required: true
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailGithubApplicationResponse'
+          description: ''
+  /api/v3/accounts/{account_id}/github-applications/{id}/:
+    get:
+      operationId: Retrieve Github Application
+      description: Retrieve details of a specific Github Application.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      tags:
+      - Github Applications
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailGithubApplicationResponse'
+          description: ''
+    patch:
+      operationId: Update Github Application
+      description: Update an existing Github Application.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Github Applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchGithubApplicationRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchGithubApplicationRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchGithubApplicationRequestRequest'
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailGithubApplicationResponse'
+          description: ''
+    delete:
+      operationId: Delete Github Application
+      description: Delete an existing Github Application.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Github Applications
+      security:
+      - BearerAuthentication: []
+      responses:
+        '204':
+          description: No response body
   /api/v3/accounts/{account_id}/group-permissions/{group_id}/:
     post:
       operationId: Assign Group Permissions
@@ -9583,6 +9753,22 @@ components:
           type: integer
       required:
       - data
+    DetailGithubApplicationResponse:
+      title: DetailGithubApplicationResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/GithubApplication'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
     DetailGroupSCIMResponse:
       title: DetailGroupSCIMResponse
       type: object
@@ -10665,6 +10851,58 @@ components:
         * `deploy_token` - deploy_token
         * `github_app` - github_app
         * `git_token` - git_token
+    GithubApplication:
+      title: GithubApplication
+      type: object
+      properties:
+        id:
+          title: Id
+          format: int64
+          type: integer
+        created_at:
+          title: Created At
+          type: string
+          format: date-time
+        updated_at:
+          title: Updated At
+          type: string
+          format: date-time
+        account_id:
+          title: Account Id
+          format: int64
+          type: integer
+        app_id:
+          title: App Id
+          format: int64
+          type: integer
+        github_base_url:
+          title: Github Base Url
+          type: string
+        github_api_url:
+          title: Github Api Url
+          type: string
+        install_url:
+          title: Install Url
+          type: string
+        client_id:
+          title: Client Id
+          type: string
+        oauth_redirect_uri:
+          title: Oauth Redirect Uri
+          type: string
+        private_link_endpoint_id:
+          title: Private Link Endpoint Id
+          type: string
+      required:
+      - id
+      - created_at
+      - updated_at
+      - account_id
+      - app_id
+      - github_base_url
+      - github_api_url
+      - client_id
+      - oauth_redirect_uri
     Group:
       type: object
       properties:
@@ -12147,6 +12385,25 @@ components:
       - tableau
       - powerbi
       type: string
+    ListGithubApplicationResponse:
+      title: ListGithubApplicationResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          title: Data
+          type: array
+          items:
+            $ref: '#/components/schemas/GithubApplication'
+        extra:
+          $ref: '#/components/schemas/V3ResponseExtraData'
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+      - extra
     ListGroupSCIMResponse:
       title: ListGroupSCIMResponse
       type: object
@@ -13221,6 +13478,55 @@ components:
       required:
       - filters
       - pagination
+    PatchGithubApplicationRequestRequest:
+      title: PatchGithubApplicationRequest
+      description: |-
+        Base class for all request payloads.
+        It is expected that each endpoint extends this class to define its own payload format
+      type: object
+      properties:
+        app_id:
+          title: App Id
+          description: The GitHub App's ID
+          default: null
+          format: int64
+          type: integer
+        github_base_url:
+          title: Github Base Url
+          description: The base URL of the GitHub instance
+          default: null
+          type: string
+        install_url:
+          title: Install Url
+          description: The URL used to install the GitHub App
+          default: null
+          type: string
+        client_id:
+          title: Client Id
+          description: The OAuth client ID for the GitHub App
+          default: null
+          type: string
+        client_secret:
+          title: Client Secret
+          description: The OAuth client secret for the GitHub App
+          default: null
+          type: string
+          writeOnly: true
+          format: password
+        private_key:
+          title: Private Key
+          description: The private key for the GitHub App
+          default: null
+          type: string
+          writeOnly: true
+          format: password
+        private_link_endpoint_id:
+          title: Private Link Endpoint Id
+          description: The PrivateLink endpoint used to reach a GitHub Enterprise
+            Server; null unlinks it
+          default: null
+          type: string
+      additionalProperties: false
     PatchGroupSCIMRequestRequest:
       title: PatchGroupSCIMRequest
       description: |-
@@ -13402,6 +13708,46 @@ components:
         * `trial_2025` - TRIAL_2025
         * `usage_2026` - USAGE_2026
         * `usage_managed_2026` - USAGE_MANAGED_2026
+    PostGithubApplicationRequestRequest:
+      title: PostGithubApplicationRequest
+      description: |-
+        Base class for all request payloads.
+        It is expected that each endpoint extends this class to define its own payload format
+      type: object
+      properties:
+        github_base_url:
+          title: Github Base Url
+          type: string
+        app_id:
+          title: App Id
+          format: int64
+          type: integer
+        client_id:
+          title: Client Id
+          type: string
+        private_key:
+          title: Private Key
+          type: string
+          writeOnly: true
+          format: password
+        client_secret:
+          title: Client Secret
+          type: string
+          writeOnly: true
+          format: password
+        install_url:
+          title: Install Url
+          type: string
+        private_link_endpoint_id:
+          title: Private Link Endpoint Id
+          type: string
+      required:
+      - github_base_url
+      - app_id
+      - client_id
+      - private_key
+      - client_secret
+      additionalProperties: false
     PostLineageIntegrationRequest:
       title: PostLineageIntegration
       description: |-
