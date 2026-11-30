@@ -101,6 +101,173 @@ paths:
               schema:
                 $ref: '#/components/schemas/AccountListEnveloped'
           description: ''
+  /api/v3/accounts/{account_id}/analytics-credentials/:
+    get:
+      operationId: List Analytics Credentialss
+      description: List all Analytics Credentialss.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: adapter_version
+        schema:
+          type: string
+      - in: query
+        name: connection_id
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      tags:
+      - Analytics Credentials
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsCredentialsListResponse'
+          description: ''
+    post:
+      operationId: Create Analytics Credentials
+      description: Create a new Analytics Credentials.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Analytics Credentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAnalyticsCredentialBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateAnalyticsCredentialBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateAnalyticsCredentialBodyRequest'
+        required: true
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsCredentialsDetailResponse'
+          description: ''
+  /api/v3/accounts/{account_id}/analytics-credentials/{id}/:
+    get:
+      operationId: Retrieve Analytics Credentials
+      description: Retrieve details of a specific Analytics Credentials.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      tags:
+      - Analytics Credentials
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsCredentialsDetailResponse'
+          description: ''
+    patch:
+      operationId: Update Analytics Credentials
+      description: Update an existing Analytics Credentials.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Analytics Credentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAnalyticsCredentialBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateAnalyticsCredentialBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateAnalyticsCredentialBodyRequest'
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsCredentialsDetailResponse'
+          description: ''
+    delete:
+      operationId: Delete Analytics Credentials Detail View
+      description: Delete an existing Analytics Credentials Detail View.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Analytics Credentials
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsCredentialsDeleteResponse'
+          description: ''
   /api/v3/accounts/{account_id}/assign-groups/:
     post:
       operationId: Assign User to Groups
@@ -7453,6 +7620,10 @@ components:
           description: The set of cost insights configuration fields for this adapter
       required:
       - metadata
+    AdapterConfigSchema:
+      title: AdapterConfigSchema
+      type: object
+      properties: {}
     AdapterMetadata:
       type: object
       properties:
@@ -7603,6 +7774,150 @@ components:
       - remaining_environment_count
       - stop_reason
       - next_cursor
+    AnalyticsCredentialsDelete:
+      title: AnalyticsCredentialsDelete
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The id of the deleted credentials
+          format: int64
+          type: integer
+      required:
+      - id
+    AnalyticsCredentialsDeleteResponse:
+      title: AnalyticsCredentialsDeleteResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/AnalyticsCredentialsDelete'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+    AnalyticsCredentialsDetail:
+      title: AnalyticsCredentialsDetail
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID for the credential
+          format: int64
+          type: integer
+        created_at:
+          title: Created At
+          type: string
+          format: date-time
+        updated_at:
+          title: Updated At
+          type: string
+          format: date-time
+        account_id:
+          title: Account Id
+          description: The ID of the associated account
+          format: int64
+          type: integer
+        connection_id:
+          title: Connection Id
+          description: The Connection ID
+          format: int64
+          type: integer
+        adapter_version:
+          title: Adapter Version
+          description: The adapter version
+          type: string
+        config:
+          title: Config
+          description: The adapter-specific configuration for the credentials
+          allOf:
+          - $ref: '#/components/schemas/AdapterConfigSchema'
+      required:
+      - id
+      - created_at
+      - updated_at
+      - account_id
+      - connection_id
+      - adapter_version
+      - config
+    AnalyticsCredentialsDetailResponse:
+      title: AnalyticsCredentialsDetailResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/AnalyticsCredentialsDetail'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+    AnalyticsCredentialsList:
+      title: AnalyticsCredentialsList
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID for the credential
+          format: int64
+          type: integer
+        created_at:
+          title: Created At
+          type: string
+          format: date-time
+        updated_at:
+          title: Updated At
+          type: string
+          format: date-time
+        account_id:
+          title: Account Id
+          description: The ID of the associated account
+          format: int64
+          type: integer
+        connection_id:
+          title: Connection Id
+          description: The Connection ID
+          format: int64
+          type: integer
+        adapter_version:
+          title: Adapter Version
+          description: The adapter version
+          type: string
+      required:
+      - id
+      - created_at
+      - updated_at
+      - account_id
+      - connection_id
+      - adapter_version
+    AnalyticsCredentialsListResponse:
+      title: AnalyticsCredentialsListResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          title: Data
+          type: array
+          items:
+            $ref: '#/components/schemas/AnalyticsCredentialsList'
+        extra:
+          $ref: '#/components/schemas/V3ResponseExtraData'
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+      - extra
     ApacheSparkConnection:
       title: ApacheSparkConnection
       type: object
@@ -8554,6 +8869,28 @@ components:
       - 1
       - 2
       type: integer
+    CreateAnalyticsCredentialBodyRequest:
+      title: CreateAnalyticsCredentialBody
+      description: Analytics credentials for a connection.
+      type: object
+      properties:
+        connection_id:
+          title: Connection Id
+          description: The Connection ID
+          format: int64
+          type: integer
+        config:
+          title: Config
+          description: The adapter-specific configuration for the credentials
+          type: object
+        account_id:
+          title: Account Id
+          description: Read-only, ignored.
+          format: int64
+          type: integer
+      required:
+      - connection_id
+      additionalProperties: false
     CreateEnvironmentVariableValuesBody:
       title: CreateEnvironmentVariableValuesBody
       description: A new variable, keyed by `new_name`, and its value per environment
@@ -16322,6 +16659,21 @@ components:
       - runs_read_denied
       - no_change
       type: string
+    UpdateAnalyticsCredentialBodyRequest:
+      title: UpdateAnalyticsCredentialBody
+      description: New values for analytics credentials.
+      type: object
+      properties:
+        config:
+          title: Config
+          description: The adapter-specific configuration for the credentials
+          type: object
+        account_id:
+          title: Account Id
+          description: Read-only, ignored.
+          format: int64
+          type: integer
+      additionalProperties: false
     UpdateEnvironmentVariableValuesBody:
       title: UpdateEnvironmentVariableValuesBody
       description: A variable, keyed by its current `name`, and its new name and values.
