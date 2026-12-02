@@ -2379,6 +2379,7 @@ components:
             * `migrated` - MIGRATED
             * `workshop` - WORKSHOP
             * `frozen` - FROZEN
+            * `fivetran` - FIVETRAN
         unlocked_at:
           type: string
           format: date-time
@@ -4436,6 +4437,7 @@ components:
       - migrated
       - workshop
       - frozen
+      - fivetran
       type: string
       description: |-
         * `trial_expired` - TRIAL_EXPIRED
@@ -4446,6 +4448,7 @@ components:
         * `migrated` - MIGRATED
         * `workshop` - WORKSHOP
         * `frozen` - FROZEN
+        * `fivetran` - FIVETRAN
     PermissionSetEnum:
       enum:
       - account_admin
