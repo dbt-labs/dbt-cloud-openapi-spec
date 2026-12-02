@@ -3829,11 +3829,13 @@ paths:
           description: ''
     post:
       operationId: Update Environment
-      description: Replace an Environment. This is a full replace operation — all
+      description: 'Replace an Environment. This is a full replace operation — all
         fields must be provided. Any omitted fields will be reset to their default
-        values (typically null). To avoid unintentionally clearing fields such as
-        credentials_id or connection_id, first retrieve the environment with a GET
-        request and include all current values in the update payload.
+        values (typically null), except enable_dbt_state and enable_dbt_state_model_lock,
+        which keep their current values; send enable_dbt_state: false to turn dbt
+        State off. To avoid unintentionally clearing fields such as credentials_id
+        or connection_id, first retrieve the environment with a GET request and include
+        all current values in the update payload.'
       parameters:
       - in: path
         name: account_id
@@ -10671,6 +10673,10 @@ components:
         enable_dbt_state:
           type: boolean
           default: false
+          description: Turning this on for a deployment environment, on an account
+            with dbt State, sets its jobs to inherit dbt State from the environment.
+            Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already
+            using dbt State are unchanged.
         enable_dbt_state_model_lock:
           type: boolean
         state:
@@ -10767,6 +10773,10 @@ components:
         enable_dbt_state:
           type: boolean
           default: false
+          description: Turning this on for a deployment environment, on an account
+            with dbt State, sets its jobs to inherit dbt State from the environment.
+            Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already
+            using dbt State are unchanged.
         enable_dbt_state_model_lock:
           type: boolean
         state:
@@ -10851,6 +10861,10 @@ components:
         enable_dbt_state:
           type: boolean
           default: false
+          description: Turning this on for a deployment environment, on an account
+            with dbt State, sets its jobs to inherit dbt State from the environment.
+            Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already
+            using dbt State are unchanged.
         enable_dbt_state_model_lock:
           type: boolean
           default: true
