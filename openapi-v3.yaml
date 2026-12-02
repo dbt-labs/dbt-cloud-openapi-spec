@@ -16691,6 +16691,11 @@ components:
           description: New name for the environment variable. Requires 'name' to also
             be set.
           type: string
+        ids:
+          title: Ids
+          description: Read-only, ignored.
+          type: array
+          items: {}
       required:
       - name
       additionalProperties:
@@ -16798,6 +16803,11 @@ components:
           type: integer
         id:
           title: Id
+          description: Read-only, ignored.
+          format: int64
+          type: integer
+        pk:
+          title: Pk
           description: Read-only, ignored.
           format: int64
           type: integer
