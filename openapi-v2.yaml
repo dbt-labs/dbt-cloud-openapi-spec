@@ -3141,6 +3141,10 @@ components:
         enable_dbt_state:
           type: boolean
           default: false
+          description: Turning this on for a deployment environment, on an account
+            with dbt State, sets its jobs to inherit dbt State from the environment.
+            Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already
+            using dbt State are unchanged.
         enable_dbt_state_model_lock:
           type: boolean
         state:
