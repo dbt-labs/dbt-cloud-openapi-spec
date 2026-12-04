@@ -3330,7 +3330,8 @@ components:
           type: array
           items:
             type: string
-          description: A list of dbt commands to run
+          description: A list of dbt commands to run. Omit it on update to keep the
+            stored commands.
         execution:
           $ref: '#/components/schemas/JobDefinitionExecution'
         generate_docs:
@@ -3461,7 +3462,8 @@ components:
           items:
             type: string
             minLength: 1
-          description: A list of dbt commands to run
+          description: A list of dbt commands to run. Omit it on update to keep the
+            stored commands.
         execution:
           $ref: '#/components/schemas/JobDefinitionExecutionRequest'
         generate_docs:
@@ -3569,7 +3571,8 @@ components:
           type: array
           items:
             type: string
-          description: A list of dbt commands to run
+          description: A list of dbt commands to run. Omit it on update to keep the
+            stored commands.
         execution:
           allOf:
           - $ref: '#/components/schemas/JobDefinitionExecution'
@@ -3807,7 +3810,8 @@ components:
           type: array
           items:
             type: string
-          description: A list of dbt commands to run
+          description: A list of dbt commands to run. Omit it on update to keep the
+            stored commands.
         execution:
           $ref: '#/components/schemas/JobDefinitionExecution'
         generate_docs:
