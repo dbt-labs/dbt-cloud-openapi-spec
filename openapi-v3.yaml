@@ -7202,7 +7202,9 @@ components:
             * `enterprise_2025` - ENTERPRISE_2025
             * `enterprise_plus_2025` - ENTERPRISE_PLUS_2025
             * `free` - FREE
+            * `free_2027` - FREE_2027
             * `starter_2025` - STARTER_2025
+            * `standard_2027` - STANDARD_2027
             * `team` - TEAM
             * `team_2022` - TEAM_2022
             * `team_annual` - TEAM_ANNUAL
@@ -14032,7 +14034,9 @@ components:
       - enterprise_2025
       - enterprise_plus_2025
       - free
+      - free_2027
       - starter_2025
+      - standard_2027
       - team
       - team_2022
       - team_annual
@@ -14053,7 +14057,9 @@ components:
         * `enterprise_2025` - ENTERPRISE_2025
         * `enterprise_plus_2025` - ENTERPRISE_PLUS_2025
         * `free` - FREE
+        * `free_2027` - FREE_2027
         * `starter_2025` - STARTER_2025
+        * `standard_2027` - STANDARD_2027
         * `team` - TEAM
         * `team_2022` - TEAM_2022
         * `team_annual` - TEAM_ANNUAL
