@@ -3727,6 +3727,12 @@ components:
         cron:
           type: string
           description: Cron syntax schedule for the job string
+        timezone:
+          type: string
+          description: 'IANA timezone name for the cron schedule. Unset means UTC.
+            Once a job has a timezone, every update must include it: leaving it out,
+            null and an empty string are rejected and don''t clear it. Send UTC to
+            run the job in UTC.'
       required:
       - date
       - time
@@ -3741,6 +3747,13 @@ components:
           type: string
           minLength: 1
           description: Cron syntax schedule for the job string
+        timezone:
+          type: string
+          minLength: 1
+          description: 'IANA timezone name for the cron schedule. Unset means UTC.
+            Once a job has a timezone, every update must include it: leaving it out,
+            null and an empty string are rejected and don''t clear it. Send UTC to
+            run the job in UTC.'
       required:
       - date
       - time
