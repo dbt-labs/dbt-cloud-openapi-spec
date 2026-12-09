@@ -1715,6 +1715,46 @@ paths:
               schema:
                 $ref: '#/components/schemas/MantleEligibilityResponse'
           description: ''
+  /api/v3/accounts/{account_id}/migration-inventory/environment-overrides/commit/:
+    post:
+      operationId: Commit Environment Trials
+      description: Save eligible settings to Latest and deactivate active trials,
+        regardless of run outcomes. Explicit 1-100 environment IDs are atomic and
+        require every environment to have an active trial. all:true with view selects
+        only active Latest trials in bounded slices of up to 1000 environments; skips
+        environments without write capability or Latest availability and returns a
+        continuation cursor. Each slice is atomic. 409 means an explicit trial is
+        inactive; 404 hides unavailable resources; 403 means insufficient token scope;
+        408 means the selection timed out and nothing changed.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Migration Inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommitEnvironmentTrialsBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CommitEnvironmentTrialsBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CommitEnvironmentTrialsBodyRequest'
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommitEnvironmentTrialsResponse'
+          description: ''
   /api/v3/accounts/{account_id}/migration-inventory/environment-overrides/disable/:
     post:
       operationId: Disable Environment Overrides
@@ -8686,6 +8726,155 @@ components:
       enum:
       - baseline_legacy
       type: string
+    CommitEnvironmentTrialsBodyRequest:
+      title: CommitEnvironmentTrialsBody
+      description: |-
+        Base class for all request payloads.
+        It is expected that each endpoint extends this class to define its own payload format
+      type: object
+      properties:
+        environment_ids:
+          title: Environment Ids
+          minItems: 1
+          maxItems: 100
+          type: array
+          items:
+            type: integer
+            format: int64
+        all:
+          title: All
+          default: false
+          type: boolean
+        view:
+          allOf:
+          - $ref: '#/components/schemas/ViewEnum'
+          title: View
+        project_id:
+          title: Project Id
+          format: int64
+          type: integer
+        excluded_environment_ids:
+          title: Excluded Environment Ids
+          maxItems: 100
+          type: array
+          items:
+            type: integer
+            format: int64
+        cursor:
+          title: Cursor
+          maxLength: 4096
+          type: string
+      additionalProperties: false
+      oneOf:
+      - required:
+        - environment_ids
+        properties:
+          all:
+            $ref: '#/components/schemas/All597Enum'
+        not:
+          anyOf:
+          - required:
+            - view
+          - required:
+            - project_id
+          - required:
+            - excluded_environment_ids
+          - required:
+            - cursor
+      - required:
+        - all
+        - view
+        properties:
+          all:
+            $ref: '#/components/schemas/All61dEnum'
+        not:
+          required:
+          - environment_ids
+    CommitEnvironmentTrialsResource:
+      title: CommitEnvironmentTrialsResource
+      type: object
+      properties:
+        results:
+          title: Results
+          type: array
+          items:
+            $ref: '#/components/schemas/CommitMigrationTrialResource'
+        changed_environment_count:
+          title: Changed Environment Count
+          type: integer
+      required:
+      - results
+      - changed_environment_count
+    CommitEnvironmentTrialsResponse:
+      title: CommitEnvironmentTrialsResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          title: Data
+          anyOf:
+          - $ref: '#/components/schemas/CommitEnvironmentTrialsResource'
+          - $ref: '#/components/schemas/AllEnvironmentOverridesResource'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+    CommitMigrationTrialResource:
+      title: CommitMigrationTrialResource
+      type: object
+      properties:
+        environment_id:
+          title: Environment Id
+          format: int64
+          type: integer
+        trial_change_id:
+          title: Trial Change Id
+          format: int64
+          type: integer
+        commit_change_id:
+          title: Commit Change Id
+          format: int64
+          type: integer
+        migration_enabled:
+          allOf:
+          - $ref: '#/components/schemas/MigrationEnabledEnum'
+          title: Migration Enabled
+          default: false
+        migration_target:
+          title: Migration Target
+          nullable: true
+          type: 'null'
+        committed_target_dbt_version:
+          allOf:
+          - $ref: '#/components/schemas/CommittedTargetDbtVersionEnum'
+          title: Committed Target Dbt Version
+          default: latest
+        committed_at:
+          title: Committed At
+          type: string
+          format: date-time
+        environment_version_updated:
+          title: Environment Version Updated
+          type: boolean
+        updated_job_count:
+          title: Updated Job Count
+          type: integer
+      required:
+      - environment_id
+      - trial_change_id
+      - commit_change_id
+      - committed_at
+      - environment_version_updated
+      - updated_job_count
+    CommittedTargetDbtVersionEnum:
+      enum:
+      - latest
+      type: string
     ComplianceCountsResource:
       title: ComplianceCountsResource
       type: object
@@ -11871,6 +12060,13 @@ components:
           nullable: true
           type: string
           format: date-time
+        can_commit:
+          title: Can Commit
+          type: boolean
+        commit_blocked_reason:
+          title: Commit Blocked Reason
+          nullable: true
+          type: string
         environment_id:
           title: Environment Id
           format: int64
@@ -11973,6 +12169,8 @@ components:
           - $ref: '#/components/schemas/MigrationRunSummaryResource'
       required:
       - migration_enabled
+      - can_commit
+      - commit_blocked_reason
       - environment_id
       - environment_name
       - project_id
@@ -13020,6 +13218,10 @@ components:
       enum:
       - odbc
       type: string
+    MigrationEnabledEnum:
+      enum:
+      - false
+      type: boolean
     MigrationRunCountsResource:
       title: MigrationRunCountsResource
       type: object
