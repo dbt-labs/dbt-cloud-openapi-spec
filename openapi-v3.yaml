@@ -14924,7 +14924,10 @@ components:
         connection_id:
           type: integer
           format: int64
-          description: The active connection
+          description: The active connection. On update, a value also sets the connection
+            of all the project's environments and their profiles; credentials are
+            kept. Omit it, or send null, to leave connections unchanged (e.g. to update
+            only the project).
         repository_id:
           type: integer
           format: int64
@@ -15006,7 +15009,10 @@ components:
         connection_id:
           type: integer
           format: int64
-          description: The active connection
+          description: The active connection. On update, a value also sets the connection
+            of all the project's environments and their profiles; credentials are
+            kept. Omit it, or send null, to leave connections unchanged (e.g. to update
+            only the project).
         repository_id:
           type: integer
           format: int64
@@ -15066,7 +15072,10 @@ components:
         connection_id:
           type: integer
           format: int64
-          description: The active connection
+          description: The active connection. On update, a value also sets the connection
+            of all the project's environments and their profiles; credentials are
+            kept. Omit it, or send null, to leave connections unchanged (e.g. to update
+            only the project).
         repository_id:
           type: integer
           format: int64
