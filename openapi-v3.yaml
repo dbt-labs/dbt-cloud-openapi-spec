@@ -3871,7 +3871,7 @@ paths:
       operationId: Update Environment
       description: 'Replace an Environment. This is a full replace operation — all
         fields must be provided. Any omitted fields will be reset to their default
-        values (typically null), except enable_dbt_state and enable_dbt_state_model_lock,
+        values (typically null), except dbt_version, enable_dbt_state and enable_dbt_state_model_lock,
         which keep their current values; send enable_dbt_state: false to turn dbt
         State off. To avoid unintentionally clearing fields such as credentials_id
         or connection_id, first retrieve the environment with a GET request and include
