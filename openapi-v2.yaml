@@ -5678,7 +5678,8 @@ components:
         schema_override:
           type: string
           minLength: 1
-          description: Overrides the destination schema in the configured target
+          description: Overrides the destination schema in the configured target.
+            Cannot contain a Jinja expression or a dbt secret placeholder.
         dbt_version_override:
           type: string
           minLength: 1
