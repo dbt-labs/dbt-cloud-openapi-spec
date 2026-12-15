@@ -301,6 +301,325 @@ paths:
               schema:
                 $ref: '#/components/schemas/GroupListEnveloped'
           description: ''
+  /api/v3/accounts/{account_id}/audiences/:
+    get:
+      operationId: List Audiences
+      description: |-
+        List the account's audiences, top rank first.
+
+        Audiences are named sets of groups and service principals, ranked once per account. They pick which warehouse login an analytics caller runs as.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      - in: query
+        name: limit
+        schema:
+          type: integer
+        description: The maximum number of items to return.
+      - in: query
+        name: offset
+        schema:
+          type: integer
+        description: The number of items to skip before starting to collect the result
+          set.
+      tags:
+      - Audiences
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceListResponse'
+          description: ''
+    post:
+      operationId: Create Audience
+      description: Create an audience. It goes last in the account's order.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Audiences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAudienceBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateAudienceBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateAudienceBodyRequest'
+        required: true
+      security:
+      - BearerAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceResponse'
+          description: ''
+  /api/v3/accounts/{account_id}/audiences/{audience_id}/members/:
+    get:
+      operationId: List Audience Members
+      description: |-
+        List an audience's groups and service principals.
+
+        An audience's members are the groups and service principals in it. When a caller is in several audiences, the top-ranked one picks which warehouse login the caller runs as.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: audience_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      - in: query
+        name: limit
+        schema:
+          type: integer
+        description: The maximum number of items to return.
+      - in: query
+        name: offset
+        schema:
+          type: integer
+        description: The number of items to skip before starting to collect the result
+          set.
+      tags:
+      - Audiences
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceMemberListResponse'
+          description: ''
+    post:
+      operationId: Create Audience Member
+      description: Add a group or a service principal to an audience. Adding a group
+        also needs `groups_read`, and a service principal `account_service_principal_read`.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: audience_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Audiences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAudienceMemberBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateAudienceMemberBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateAudienceMemberBodyRequest'
+      security:
+      - BearerAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceMemberResponse'
+          description: ''
+  /api/v3/accounts/{account_id}/audiences/{audience_id}/members/{id}/:
+    delete:
+      operationId: Delete Audience Member
+      description: Remove a group or a service principal from an audience.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: audience_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Audiences
+      security:
+      - BearerAuthentication: []
+      responses:
+        '204':
+          description: No response body
+  /api/v3/accounts/{account_id}/audiences/{id}/:
+    get:
+      operationId: Retrieve Audience
+      description: Retrieve an audience.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      tags:
+      - Audiences
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceResponse'
+          description: ''
+    patch:
+      operationId: Update Audience
+      description: Update an audience's description. Its name can't change.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Audiences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAudienceBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateAudienceBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateAudienceBodyRequest'
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceResponse'
+          description: ''
+    delete:
+      operationId: Delete Audience
+      description: Delete an audience and its members.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Audiences
+      security:
+      - BearerAuthentication: []
+      responses:
+        '204':
+          description: No response body
+  /api/v3/accounts/{account_id}/audiences/order/:
+    put:
+      operationId: Reorder Audiences
+      description: Rank the account's audiences in the given order. The list must
+        hold every audience in the account exactly once, or the request is a 400.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Audiences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderAudiencesBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReorderAudiencesBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReorderAudiencesBodyRequest'
+        required: true
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AudienceListResponse'
+          description: ''
   /api/v3/accounts/{account_id}/audit-logs/:
     get:
       operationId: List Recent Audit Log Events
@@ -551,17 +870,6 @@ paths:
           type: integer
           format: int64
         required: true
-      - in: query
-        name: limit
-        schema:
-          type: integer
-        description: The maximum number of items to return.
-      - in: query
-        name: offset
-        schema:
-          type: integer
-        description: The number of items to skip before starting to collect the result
-          set.
       tags:
       - Connections
       requestBody:
@@ -2268,17 +2576,6 @@ paths:
           type: integer
           format: int64
         required: true
-      - in: query
-        name: limit
-        schema:
-          type: integer
-        description: The maximum number of items to return.
-      - in: query
-        name: offset
-        schema:
-          type: integer
-        description: The number of items to skip before starting to collect the result
-          set.
       tags:
       - Private Endpoints
       security:
@@ -4559,17 +4856,6 @@ paths:
           type: integer
           format: int64
         required: true
-      - in: query
-        name: limit
-        schema:
-          type: integer
-        description: The maximum number of items to return.
-      - in: query
-        name: offset
-        schema:
-          type: integer
-        description: The number of items to skip before starting to collect the result
-          set.
       - in: path
         name: project_id
         schema:
@@ -5748,17 +6034,6 @@ paths:
           type: integer
           format: int64
         required: true
-      - in: query
-        name: limit
-        schema:
-          type: integer
-        description: The maximum number of items to return.
-      - in: query
-        name: offset
-        schema:
-          type: integer
-        description: The number of items to skip before starting to collect the result
-          set.
       tags:
       - Service Tokens
       requestBody:
@@ -6631,17 +6906,6 @@ paths:
           type: integer
           format: int64
         required: true
-      - in: query
-        name: limit
-        schema:
-          type: integer
-        description: The maximum number of items to return.
-      - in: query
-        name: offset
-        schema:
-          type: integer
-        description: The number of items to skip before starting to collect the result
-          set.
       tags:
       - Webhooks
       requestBody:
@@ -8086,6 +8350,310 @@ components:
       - region_name
       - database
       - s3_staging_dir
+    Audience:
+      title: Audience
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        account_id:
+          title: Account Id
+          description: The ID of the account
+          format: int64
+          type: integer
+        name:
+          title: Name
+          description: Unique name in the account, which Semantic Layer permissions
+            use with `audiences:`. 1 to 63 lowercase letters, digits or underscores,
+            starting with a letter. It can't change after create.
+          type: string
+        description:
+          title: Description
+          description: What the audience is for
+          type: string
+        rank:
+          title: Rank
+          description: Position in the account's order, 1 being the top. When a caller
+            is in several audiences, the top one wins.
+          type: integer
+        member_count:
+          title: Member Count
+          description: How many groups and service principals are in the audience
+          default: 0
+          type: integer
+        group_count:
+          title: Group Count
+          description: How many groups are in the audience
+          default: 0
+          type: integer
+        service_principal_count:
+          title: Service Principal Count
+          description: How many service principals are in the audience
+          default: 0
+          type: integer
+        group_names:
+          title: Group Names
+          description: The names of the audience's groups, sorted. Null without permission
+            to read groups.
+          type: array
+          items:
+            type: string
+        service_principal_names:
+          title: Service Principal Names
+          description: The names of the audience's service principals, sorted. Null
+            without permission to read service principals.
+          type: array
+          items:
+            type: string
+        created_at:
+          title: Created At
+          description: When the audience was created
+          type: string
+          format: date-time
+        updated_at:
+          title: Updated At
+          description: When the audience last changed
+          type: string
+          format: date-time
+      required:
+      - id
+      - account_id
+      - name
+      - description
+      - rank
+      - created_at
+      - updated_at
+    AudienceList:
+      title: AudienceList
+      description: Documents list responses under their own name, so the generated
+        spec shows `data` as an array.
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        account_id:
+          title: Account Id
+          description: The ID of the account
+          format: int64
+          type: integer
+        name:
+          title: Name
+          description: Unique name in the account, which Semantic Layer permissions
+            use with `audiences:`. 1 to 63 lowercase letters, digits or underscores,
+            starting with a letter. It can't change after create.
+          type: string
+        description:
+          title: Description
+          description: What the audience is for
+          type: string
+        rank:
+          title: Rank
+          description: Position in the account's order, 1 being the top. When a caller
+            is in several audiences, the top one wins.
+          type: integer
+        member_count:
+          title: Member Count
+          description: How many groups and service principals are in the audience
+          default: 0
+          type: integer
+        group_count:
+          title: Group Count
+          description: How many groups are in the audience
+          default: 0
+          type: integer
+        service_principal_count:
+          title: Service Principal Count
+          description: How many service principals are in the audience
+          default: 0
+          type: integer
+        group_names:
+          title: Group Names
+          description: The names of the audience's groups, sorted. Null without permission
+            to read groups.
+          type: array
+          items:
+            type: string
+        service_principal_names:
+          title: Service Principal Names
+          description: The names of the audience's service principals, sorted. Null
+            without permission to read service principals.
+          type: array
+          items:
+            type: string
+        created_at:
+          title: Created At
+          description: When the audience was created
+          type: string
+          format: date-time
+        updated_at:
+          title: Updated At
+          description: When the audience last changed
+          type: string
+          format: date-time
+      required:
+      - id
+      - account_id
+      - name
+      - description
+      - rank
+      - created_at
+      - updated_at
+    AudienceListResponse:
+      title: AudienceListResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          title: Data
+          type: array
+          items:
+            $ref: '#/components/schemas/AudienceList'
+        extra:
+          $ref: '#/components/schemas/V3ResponseExtraData'
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+      - extra
+    AudienceMember:
+      title: AudienceMember
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID of the member
+          format: int64
+          type: integer
+        account_id:
+          title: Account Id
+          description: The ID of the account
+          format: int64
+          type: integer
+        audience_id:
+          title: Audience Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        group_id:
+          title: Group Id
+          description: The ID of the group, when the member is a group
+          format: int64
+          type: integer
+        service_principal_id:
+          title: Service Principal Id
+          description: The ID of the service principal, when the member is a service
+            principal
+          format: int64
+          type: integer
+        name:
+          title: Name
+          description: The name of the group or service principal
+          type: string
+      required:
+      - id
+      - account_id
+      - audience_id
+      - name
+    AudienceMemberList:
+      title: AudienceMemberList
+      description: Documents list responses under their own name, so the generated
+        spec shows `data` as an array.
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID of the member
+          format: int64
+          type: integer
+        account_id:
+          title: Account Id
+          description: The ID of the account
+          format: int64
+          type: integer
+        audience_id:
+          title: Audience Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        group_id:
+          title: Group Id
+          description: The ID of the group, when the member is a group
+          format: int64
+          type: integer
+        service_principal_id:
+          title: Service Principal Id
+          description: The ID of the service principal, when the member is a service
+            principal
+          format: int64
+          type: integer
+        name:
+          title: Name
+          description: The name of the group or service principal
+          type: string
+      required:
+      - id
+      - account_id
+      - audience_id
+      - name
+    AudienceMemberListResponse:
+      title: AudienceMemberListResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          title: Data
+          type: array
+          items:
+            $ref: '#/components/schemas/AudienceMemberList'
+        extra:
+          $ref: '#/components/schemas/V3ResponseExtraData'
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+      - extra
+    AudienceMemberResponse:
+      title: AudienceMemberResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/AudienceMember'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+    AudienceResponse:
+      title: AudienceResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/Audience'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
     AuditLogBulkExportDownloadResponse:
       type: object
       properties:
@@ -9083,6 +9651,43 @@ components:
           type: integer
       required:
       - connection_id
+      additionalProperties: false
+    CreateAudienceBodyRequest:
+      title: CreateAudienceBody
+      description: A new audience. It goes last in the account's order.
+      type: object
+      properties:
+        name:
+          title: Name
+          description: Unique name in the account, which Semantic Layer permissions
+            use with `audiences:`. 1 to 63 lowercase letters, digits or underscores,
+            starting with a letter.
+          pattern: ^[a-z][a-z0-9_]{0,62}$
+          type: string
+        description:
+          title: Description
+          description: What the audience is for
+          default: ''
+          type: string
+      required:
+      - name
+      additionalProperties: false
+    CreateAudienceMemberBodyRequest:
+      title: CreateAudienceMemberBody
+      description: A group or a service principal to add to the audience. Set exactly
+        one.
+      type: object
+      properties:
+        group_id:
+          title: Group Id
+          description: The ID of a group in the account
+          format: int64
+          type: integer
+        service_principal_id:
+          title: Service Principal Id
+          description: The ID of a service principal in the account
+          format: int64
+          type: integer
       additionalProperties: false
     CreateEnvironmentVariableValuesBody:
       title: CreateEnvironmentVariableValuesBody
@@ -15400,6 +16005,21 @@ components:
         * `managed` - managed
         * `gitlab` - gitlab
         * `manual_config` - manual_config
+    ReorderAudiencesBodyRequest:
+      title: ReorderAudiencesBody
+      description: The account's audiences in their new order, the top one first.
+      type: object
+      properties:
+        audience_ids:
+          title: Audience Ids
+          description: Every audience in the account, each once, the top one first
+          type: array
+          items:
+            type: integer
+            format: int64
+      required:
+      - audience_ids
+      additionalProperties: false
     ReplaceUserSCIMRequestRequest:
       title: ReplaceUserSCIMRequest
       description: |-
@@ -16904,6 +17524,16 @@ components:
           description: Read-only, ignored.
           format: int64
           type: integer
+      additionalProperties: false
+    UpdateAudienceBodyRequest:
+      title: UpdateAudienceBody
+      description: New values for an audience.
+      type: object
+      properties:
+        description:
+          title: Description
+          description: What the audience is for
+          type: string
       additionalProperties: false
     UpdateEnvironmentVariableValuesBody:
       title: UpdateEnvironmentVariableValuesBody
