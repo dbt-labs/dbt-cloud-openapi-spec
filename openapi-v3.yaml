@@ -2659,6 +2659,233 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v3/accounts/{account_id}/profile-assignments/:
+    get:
+      operationId: List Profile Assignments
+      description: |-
+        List the account's profile assignments.
+
+        A profile assignment hands an audience a Semantic Layer login. When a caller is in several audiences, the top ranked one's assignment wins, ahead of the legacy group mappings and token grants.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      - in: query
+        name: limit
+        schema:
+          type: integer
+        description: The maximum number of items to return.
+      - in: query
+        name: offset
+        schema:
+          type: integer
+        description: The number of items to skip before starting to collect the result
+          set.
+      tags:
+      - Profile Assignments
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileAssignmentListResponse'
+          description: ''
+    post:
+      operationId: Create Profile Assignment
+      description: Hand an audience a Semantic Layer login.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Profile Assignments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProfileAssignmentBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateProfileAssignmentBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateProfileAssignmentBodyRequest'
+        required: true
+      security:
+      - BearerAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileAssignmentResponse'
+          description: ''
+  /api/v3/accounts/{account_id}/profile-assignments/{id}/:
+    get:
+      operationId: Retrieve Profile Assignment
+      description: Retrieve a profile assignment.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      tags:
+      - Profile Assignments
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileAssignmentResponse'
+          description: ''
+    patch:
+      operationId: Update Profile Assignment
+      description: Point a profile assignment at another login.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Profile Assignments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileAssignmentBodyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileAssignmentBodyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileAssignmentBodyRequest'
+        required: true
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileAssignmentResponse'
+          description: ''
+    delete:
+      operationId: Delete Profile Assignment
+      description: Delete a profile assignment.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      tags:
+      - Profile Assignments
+      security:
+      - BearerAuthentication: []
+      responses:
+        '204':
+          description: No response body
+  /api/v3/accounts/{account_id}/profile-assignments/resolve/:
+    get:
+      operationId: Resolve Profile Assignment
+      description: Preview which login a user, a group or a service principal gets
+        on a Semantic Layer profile, and which step picked it. With compare_legacy,
+        also return the legacy answer and flag a conflict.
+      parameters:
+      - in: path
+        name: account_id
+        schema:
+          type: integer
+          format: int64
+        required: true
+      - in: query
+        name: compare_legacy
+        schema:
+          type: boolean
+        description: Also return what the legacy group mappings alone would pick
+      - in: query
+        name: group_id
+        schema:
+          type: integer
+          format: int64
+        description: Preview for this group
+      - in: query
+        name: include_related
+        schema:
+          type: string
+        description: Comma-separated list of related objects to include in the response.
+      - in: query
+        name: service_principal_id
+        schema:
+          type: integer
+          format: int64
+        description: Preview for this service principal
+      - in: query
+        name: sl_profile_id
+        schema:
+          type: integer
+          format: int64
+        description: The ID of the Semantic Layer profile
+      - in: query
+        name: user_id
+        schema:
+          type: integer
+          format: int64
+        description: Preview for this user. Set one of the three principals.
+      tags:
+      - Profile Assignments
+      security:
+      - BearerAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileAssignmentResolutionResponse'
+          description: ''
   /api/v3/accounts/{account_id}/projects/:
     get:
       operationId: List Projects
@@ -9876,6 +10103,26 @@ components:
       required:
       - schemas
       - displayName
+    CreateProfileAssignmentBodyRequest:
+      title: CreateProfileAssignmentBody
+      description: Hands an audience a Semantic Layer login. One per audience and
+        Semantic Layer profile.
+      type: object
+      properties:
+        audience_id:
+          title: Audience Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        sl_login_id:
+          title: Sl Login Id
+          description: The ID of the Semantic Layer login
+          format: int64
+          type: integer
+      required:
+      - audience_id
+      - sl_login_id
+      additionalProperties: false
     CreateProfileBodyRequest:
       title: CreateProfileBody
       description: 'A profile: a connection, credentials and optional extended attributes.'
@@ -13378,6 +13625,24 @@ components:
       - status_humanized
       - status_message
       nullable: true
+    LegacyLoginResolutionResource:
+      title: LegacyLoginResolutionResource
+      type: object
+      properties:
+        sl_login_id:
+          title: Sl Login Id
+          description: The login the legacy group mappings alone pick
+          format: int64
+          type: integer
+        secondary_roles:
+          title: Secondary Roles
+          description: The Snowflake secondary roles that come with it
+          type: array
+          items:
+            type: string
+      required:
+      - sl_login_id
+      - secondary_roles
     LicenseMapEnveloped:
       type: object
       properties:
@@ -15331,6 +15596,185 @@ components:
       required:
       - data
       - extra
+    ProfileAssignment:
+      title: ProfileAssignment
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID of the assignment
+          format: int64
+          type: integer
+        account_id:
+          title: Account Id
+          description: The ID of the account
+          format: int64
+          type: integer
+        audience_id:
+          title: Audience Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        sl_login_id:
+          title: Sl Login Id
+          description: The ID of the Semantic Layer login the audience runs as
+          format: int64
+          type: integer
+        sl_profile_id:
+          title: Sl Profile Id
+          description: The ID of the login's Semantic Layer profile
+          format: int64
+          type: integer
+        adapter_type:
+          title: Adapter Type
+          description: The warehouse type of the login's profile
+          type: string
+      required:
+      - id
+      - account_id
+      - audience_id
+      - sl_login_id
+      - sl_profile_id
+      - adapter_type
+    ProfileAssignmentList:
+      title: ProfileAssignmentList
+      description: Documents list responses under their own name, so the generated
+        spec shows `data` as an array.
+      type: object
+      properties:
+        id:
+          title: Id
+          description: The ID of the assignment
+          format: int64
+          type: integer
+        account_id:
+          title: Account Id
+          description: The ID of the account
+          format: int64
+          type: integer
+        audience_id:
+          title: Audience Id
+          description: The ID of the audience
+          format: int64
+          type: integer
+        sl_login_id:
+          title: Sl Login Id
+          description: The ID of the Semantic Layer login the audience runs as
+          format: int64
+          type: integer
+        sl_profile_id:
+          title: Sl Profile Id
+          description: The ID of the login's Semantic Layer profile
+          format: int64
+          type: integer
+        adapter_type:
+          title: Adapter Type
+          description: The warehouse type of the login's profile
+          type: string
+      required:
+      - id
+      - account_id
+      - audience_id
+      - sl_login_id
+      - sl_profile_id
+      - adapter_type
+    ProfileAssignmentListResponse:
+      title: ProfileAssignmentListResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          title: Data
+          type: array
+          items:
+            $ref: '#/components/schemas/ProfileAssignmentList'
+        extra:
+          $ref: '#/components/schemas/V3ResponseExtraData'
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+      - extra
+    ProfileAssignmentResolution:
+      title: ProfileAssignmentResolution
+      type: object
+      properties:
+        sl_profile_id:
+          title: Sl Profile Id
+          description: The ID of the Semantic Layer profile
+          format: int64
+          type: integer
+        audiences:
+          title: Audiences
+          description: The principal's audiences, top rank first
+          type: array
+          items:
+            type: string
+        sl_login_id:
+          title: Sl Login Id
+          description: The login the principal runs as, or null for no access
+          format: int64
+          type: integer
+        decided_by:
+          title: Decided By
+          description: '`assignment` or `legacy`: the step that picked the login'
+          type: string
+        secondary_roles:
+          title: Secondary Roles
+          description: The Snowflake secondary roles that come with the login
+          type: array
+          items:
+            type: string
+        legacy:
+          title: Legacy
+          description: With compare_legacy, what the legacy group mappings alone pick.
+            Service principals have none.
+          allOf:
+          - $ref: '#/components/schemas/LegacyLoginResolutionResource'
+        legacy_conflict:
+          title: Legacy Conflict
+          description: With compare_legacy, true when an assignment picks a different
+            login than the legacy rules
+          type: boolean
+      required:
+      - sl_profile_id
+      - audiences
+      - secondary_roles
+      - legacy_conflict
+    ProfileAssignmentResolutionResponse:
+      title: ProfileAssignmentResolutionResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/ProfileAssignmentResolution'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
+    ProfileAssignmentResponse:
+      title: ProfileAssignmentResponse
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+        data:
+          $ref: '#/components/schemas/ProfileAssignment'
+        extra:
+          title: Extra
+          type: object
+        error_code:
+          title: Error Code
+          type: integer
+      required:
+      - data
     ProfileDetail:
       title: ProfileDetail
       type: object
@@ -17533,6 +17977,7 @@ components:
         description:
           title: Description
           description: What the audience is for
+          default: null
           type: string
       additionalProperties: false
     UpdateEnvironmentVariableValuesBody:
@@ -17628,6 +18073,20 @@ components:
       required:
       - name
       - type
+      additionalProperties: false
+    UpdateProfileAssignmentBodyRequest:
+      title: UpdateProfileAssignmentBody
+      description: Points the assignment at another login. A different audience means
+        a new assignment.
+      type: object
+      properties:
+        sl_login_id:
+          title: Sl Login Id
+          description: The ID of the Semantic Layer login
+          format: int64
+          type: integer
+      required:
+      - sl_login_id
       additionalProperties: false
     UpdateProfileBodyRequest:
       title: UpdateProfileBody
