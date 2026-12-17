@@ -2137,64 +2137,6 @@ paths:
       responses:
         '200':
           description: No response body
-  /api/v2/users/{id}/:
-    get:
-      operationId: Retrieve User
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-          format: int64
-        required: true
-      - in: query
-        name: include_related
-        schema:
-          type: string
-        description: Comma-separated list of related objects to include in the response.
-      tags:
-      - Users
-      security:
-      - BearerAuthentication: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserEnveloped'
-          description: ''
-    post:
-      operationId: Update User
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-          format: int64
-        required: true
-      tags:
-      - Users
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserRequest'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/UserRequest'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/UserRequest'
-        required: true
-      security:
-      - BearerAuthentication: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserEnveloped'
-          description: ''
 components:
   schemas:
     Account:
@@ -5747,16 +5689,6 @@ components:
       required:
       - first_name
       - last_name
-    UserEnveloped:
-      type: object
-      properties:
-        data:
-          $ref: '#/components/schemas/UserResponse'
-        status:
-          $ref: '#/components/schemas/ResponseStatus'
-      required:
-      - data
-      - status
     UserLicense:
       type: object
       properties:
@@ -5863,18 +5795,6 @@ components:
       - data
       - extra
       - status
-    UserRequest:
-      type: object
-      properties:
-        first_name:
-          type: string
-          minLength: 1
-        last_name:
-          type: string
-          minLength: 1
-      required:
-      - first_name
-      - last_name
     UserResponse:
       type: object
       properties:
